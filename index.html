@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KMLA 자료함</title>
+  <meta name="description" content="민사고 재학생용 자료함: 학생 정보와 수강신청 현황, 강의계획서, 학교 시간표, 예비수강신청 목록을 한 번 올리면 KMLA 도구들이 같이 씀">
+  <meta property="og:title" content="KMLA 자료함">
+  <meta property="og:description" content="한 번 올리면 KMLA 도구들이 같이 쓰는 학생 정보와 파일">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M8 12h16v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M7 9h18v3H7z' fill='%23fff'/%3E%3Cpath d='M13 16h6' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <p class="eyebrow">Korean Minjok Leadership Academy</p>
+      <h1>KMLA <span>자료함</span></h1>
+    </header>
+
+    <div class="app">
+      <aside class="side">
+        <ul class="list first" id="who"></ul>
+        <div class="label">파일</div>
+        <ul class="list" id="files"></ul>
+        <button type="button" class="wipe" id="wipe">이 브라우저의 KMLA 자료 모두 지우기</button>
+      </aside>
+
+      <main class="detail" id="detail" aria-live="polite"></main>
+    </div>
+
+    <footer>
+      <span>비공식 재학생 페이지</span>
+      <a href="../kmla/">KMLA 도구함</a>
+    </footer>
+  </div>
+
+  <input type="file" id="file" hidden>
+  <div class="overlay" id="overlay" hidden><span>놓으면 종류를 알아서 찾아 올려요</span></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="parse.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
