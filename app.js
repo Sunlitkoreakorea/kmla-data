@@ -25,7 +25,7 @@
     { id: 'profile', name: '학생 정보',
       use: [['tt', '내 반(학년, 행정반, 수업반)'], ['exam', '학년, 1학년 행정반 고사장'], ['calc', '시험 날짜를 찾을 학년']] },
     { id: 'grad', name: '수강신청 현황', ext: '.xls', accept: '.xls,.xlsx,.htm,.html', key: K.grad,
-      how: ['인트라넷 수강신청 현황에서 엑셀로 받은 파일 (예: 이름_수강신청현황_.xls)'],
+      how: ['인트라넷 학생 메뉴에서 수강신청 이력확인', '표 위쪽 수강신청이력 다운로드(Excel Download)', '받은 이름_수강신청현황_.xls를 그대로 올리기'],
       use: [['grad', '이수 학점 계산'], ['exam', '내 과목 시험'], ['calc', '내 수업 목록'], ['sugang', '남은 졸업 요건'], ['tt', '시간표 자동으로 채우기'], ['gpa', '과목별 등급으로 GPA']] },
     { id: 'syllabus', name: '강의계획서', ext: '.xls', accept: '.xls,.xlsx,.htm,.html', key: K.syllabus,
       how: ['인트라넷 학생 메뉴에서 강의계획서 / Course Description', '연도와 학기를 고르고 Submit', '목록 왼쪽 아래 엑셀추출'],
@@ -136,7 +136,7 @@
       box = (it.base ? `<div class="base">지금은 <b>${esc(it.base)}</b>을 써요</div>` : '')
         + `<button type="button" class="drop" data-pick><b>파일 고르기</b><span>또는 끌어다 놓기 (${esc(it.ext)})</span></button>`;
     }
-    return box + `<h3>받는 곳</h3><ol class="how">${it.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>`;
+    return box + `<h3>받는 곳${it.id === 'grad' ? '<button type="button" class="kh-link" data-enroll-help="[data-pick]">그림으로 보기</button>' : ''}</h3><ol class="how">${it.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>`;
   }
 
   function renderDetail() {

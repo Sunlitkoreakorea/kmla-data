@@ -21,4 +21,5 @@ https://sunlitkoreakorea.github.io/kmla-data/
 
 - `index.html`, `style.css`, `app.js`: 화면
 - `parse.js`: 수강신청 현황, 강의계획서 읽기와 학기, 목록 이름 규칙
+- `help/enroll.js`: 수강신청 현황 파일 받는 법 도움말(3단계 그림). 자료함, 졸업 학점, GPA 계산기, 정기고사 시험표, 원점수 계산기가 불러 씀. `data-enroll-help` 버튼을 누르면 열림. 그림(`help/enroll-*.png`)은 이름, 학번, 영문 이름, 동아리 이름을 가린 캡처
 - `_test/`: 시험용 개인 파일(저장소에 올리지 않음)
