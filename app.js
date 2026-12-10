@@ -31,11 +31,11 @@
       how: ['인트라넷 학생 메뉴에서 강의계획서 / Course Description', '연도와 학기를 고르고 Submit', '목록 왼쪽 아래 엑셀추출'],
       use: [['tt', '단위수로 공강 계산, 선생님 찾기']] },
     { id: 'timetable', name: '학교 시간표', ext: '.xlsx', accept: '.xlsx,.xls', key: K.timetable,
-      base: '2026-2 학생 배포용 (시간표 생성기에 들어 있음)',
+      opt: true, base: '2026-2 학생 배포용 시간표', baseShort: '2026-2',
       how: ['학교에서 배포한 학생용 시간표 엑셀 (예: 2026-2 시간표_학생 배포용.xlsx)', '학기가 바뀌어 새 파일이 나올 때만 올리면 돼요'],
       use: [['tt', '요일별 모듈표, 선생님별 수업 시간']] },
     { id: 'sugang', name: '예비수강신청 목록', ext: '.xlsx', accept: '.xlsx', key: K.sugang,
-      base: '예비수강신청 사이트에 들어 있는 목록',
+      opt: true, base: '2027-1 예비수강신청 최종 목록 (12/4 수정)', baseShort: '2027-1 최종',
       how: ['학교에서 받은 2027-1 예비수강신청 목록 엑셀', '학교가 새 목록을 낼 때만 올리면 돼요'],
       use: [['sugang', '블록별 과목 목록']] },
   ];
@@ -64,8 +64,9 @@
       return lt ? { ok: true, t: `${lt.y}-${lt.s} ${lt.courses.length}과목` } : { ok: false, t: '안 올림' };
     }
     if (id === 'syllabus') return d && d.records ? { ok: true, t: `${d.term ? d.term + ' ' : ''}${d.records.length}개` } : { ok: false, t: '안 올림' };
-    if (id === 'timetable') return d && d.b64 ? { ok: true, t: d.term || day(d.at) + ' 올림' } : { ok: false, t: '기본 자료' };
-    if (id === 'sugang') return d && d.b64 ? { ok: true, t: d.label } : { ok: false, t: '기본 자료' };
+    // 사이트에 이미 들어 있는 자료: 안 올려도 그 학기 것을 씀
+    if (id === 'timetable') return d && d.b64 ? { ok: true, t: d.term || day(d.at) + ' 올림' } : { ok: false, t: byId.timetable.baseShort + ' 들어 있음' };
+    if (id === 'sugang') return d && d.b64 ? { ok: true, t: d.label } : { ok: false, t: byId.sugang.baseShort + ' 들어 있음' };
     return { ok: false, t: '' };
   }
 
@@ -80,7 +81,8 @@
   }
   function renderList() {
     $('who').innerHTML = rowHTML(byId.profile);
-    $('files').innerHTML = ITEMS.filter((it) => it.id !== 'profile').map(rowHTML).join('');
+    $('files').innerHTML = ITEMS.filter((it) => it.id !== 'profile' && !it.opt).map(rowHTML).join('');
+    $('extra').innerHTML = ITEMS.filter((it) => it.opt).map(rowHTML).join('');
   }
 
   // ── 오른쪽 ──
@@ -133,7 +135,7 @@
         <ul class="facts">${facts.map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>
         <div class="acts"><button type="button" class="btn" data-pick>다시 올리기</button><button type="button" class="btn ghost" data-del>지우기</button></div></div>`;
     } else {
-      box = (it.base ? `<div class="base">지금은 <b>${esc(it.base)}</b>을 써요</div>` : '')
+      box = (it.base ? `<div class="base">사이트에 들어 있는 것 <b>${esc(it.base)}</b></div>` : '')
         + `<button type="button" class="drop" data-pick><b>파일 고르기</b><span>또는 끌어다 놓기 (${esc(it.ext)})</span></button>`;
     }
     return box + `<h3>받는 곳${it.id === 'grad' ? '<button type="button" class="kh-link" data-enroll-help="[data-pick]">그림으로 보기</button>' : ''}</h3><ol class="how">${it.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>`;

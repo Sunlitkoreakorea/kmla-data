@@ -15,6 +15,8 @@ https://sunlitkoreakorea.github.io/kmla-data/
 | `kmla-files/timetable` | 학교 시간표 .xlsx 원본(base64) | 시간표 생성기 |
 | `kmla-files/sugang` | 예비수강신청 목록 .xlsx 원본(base64) | 예비수강신청(서로 고침) |
 
+학교 시간표와 예비수강신청 목록은 사이트에 이미 들어 있어서 목록 아래 '(선택)' 칸에 두고, 들어 있는 학기를 보여 준다. 사이트에 새 학기 파일을 넣으면 `app.js` `ITEMS`의 `base`(자세한 이름)와 `baseShort`(목록에 보이는 짧은 이름)도 바꿀 것.
+
 이름이나 모양을 바꾸면 위 사이트들도 같이 고칠 것. 파일 읽기는 `parse.js`에 모아 두었고 화면은 `app.js`. GPA 계산기는 `parse.js`를 직접 불러 쓰니 `enrollment`를 바꾸면 그쪽도 확인.
 
 ## 파일

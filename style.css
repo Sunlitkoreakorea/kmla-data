@@ -154,7 +154,9 @@ h1 span { color: var(--ink-3); font-weight: 500; }
 .btn.ghost:hover { border-color: var(--ink); background: none; color: var(--ink); }
 .btn.arm { border-color: var(--red); color: var(--red); }
 .base { margin-top: 22px; padding: 14px 16px; background: var(--shade); border-radius: 6px; font-size: 13px; color: var(--ink-2); }
-.base b { color: var(--ink); font-weight: 600; }
+.base b { display: block; margin-top: 3px; font-size: 14px; color: var(--ink); font-weight: 600; }
+.label.opt { margin-top: 34px; color: var(--ink-2); font-weight: 500; }
+.label.opt + .list .st { color: var(--ink-2); }
 
 h3 { margin: 30px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 h3 .kh-link { font-weight: 400; padding: 0; }
