@@ -28,6 +28,7 @@
       how: ['인트라넷 학생 메뉴에서 수강신청 이력확인', '표 위쪽 수강신청이력 다운로드(Excel Download)', '받은 이름_수강신청현황_.xls를 그대로 올리기'],
       use: [['grad', '이수 학점 계산'], ['exam', '내 과목 시험'], ['calc', '내 수업 목록'], ['sugang', '남은 졸업 요건'], ['tt', '시간표 자동으로 채우기'], ['gpa', '과목별 등급으로 GPA']] },
     { id: 'syllabus', name: '강의계획서', ext: '.xls', accept: '.xls,.xlsx,.htm,.html', key: K.syllabus,
+      opt: true, note: '안 올려도 시간표는 만들어져요. 올리면 단위수로 공강을 계산하고 선생님을 찾아요',
       how: ['인트라넷 학생 메뉴에서 강의계획서 / Course Description', '연도와 학기를 고르고 Submit', '목록 왼쪽 아래 엑셀추출'],
       use: [['tt', '단위수로 공강 계산, 선생님 찾기']] },
     { id: 'timetable', name: '학교 시간표', ext: '.xlsx', accept: '.xlsx,.xls', key: K.timetable,
@@ -135,7 +136,7 @@
         <ul class="facts">${facts.map(([k, v]) => `<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')}</ul>
         <div class="acts"><button type="button" class="btn" data-pick>다시 올리기</button><button type="button" class="btn ghost" data-del>지우기</button></div></div>`;
     } else {
-      box = (it.base ? `<div class="base">사이트에 들어 있는 것 <b>${esc(it.base)}</b></div>` : '')
+      box = (it.base ? `<div class="base">사이트에 들어 있는 것 <b>${esc(it.base)}</b></div>` : it.note ? `<div class="base">${esc(it.note)}</div>` : '')
         + `<button type="button" class="drop" data-pick><b>파일 고르기</b><span>또는 끌어다 놓기 (${esc(it.ext)})</span></button>`;
     }
     return box + `<h3>받는 곳${it.id === 'grad' ? '<button type="button" class="kh-link" data-enroll-help="[data-pick]">그림으로 보기</button>' : ''}</h3><ol class="how">${it.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>`;
